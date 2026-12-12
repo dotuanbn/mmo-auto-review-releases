@@ -6,6 +6,7 @@ import { registerReviewHandlers } from './reviews'
 import { registerAutomationHandlers } from './automation'
 import { registerSettingsHandlers } from './settings'
 import { registerAgentBridgeHandlers } from './agentBridge'
+import { registerRemoteSupportHandlers } from './remoteSupport'
 import { registerTrafficHandlers } from './traffic'
 import { registerProjectHandlers } from './projects'
 import { registerScriptHandlers } from './scripts'
@@ -46,6 +47,7 @@ export function registerAllHandlers() {
     registerAutomationHandlers()
     registerSettingsHandlers()
     registerAgentBridgeHandlers()
+    registerRemoteSupportHandlers()
     registerTrafficHandlers()
     registerProjectHandlers()
     registerScriptHandlers()

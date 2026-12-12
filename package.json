@@ -1,6 +1,6 @@
 {
   "name": "mmo-auto-review",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "description": "MMO Auto Review Google Map - Electron App",
   "main": "dist-electron/main/index.js",
   "scripts": {
@@ -74,7 +74,7 @@
   "build": {
     "appId": "com.mmo.auto-review",
     "productName": "MMO Auto Review",
-    "beforePack": "./scripts/patch-nsis-safe-path.cjs",
+    "beforePack": "./scripts/before-pack.cjs",
     "asar": false,
     "directories": {
       "output": "release"
@@ -90,6 +90,13 @@
       "node_modules/onnxruntime-common/**/*"
     ],
     "win": {
+      "extraResources": [
+        {
+          "from": "remote-support/windows/bin/package",
+          "to": "remote-support",
+          "filter": ["MmoRemoteSupport.exe"]
+        }
+      ],
       "target": [
         {
           "target": "nsis",
@@ -130,6 +137,7 @@
     },
     "nsis": {
       "oneClick": false,
+      "include": "build/remote-support.nsh",
       "allowToChangeInstallationDirectory": true,
       "artifactName": "MMO-Auto-Review-Setup-${version}.exe"
     },

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hỗ trợ từ xa | MMO Auto Review</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <p class="product">MMO Auto Review</p>
+                <h1>Hỗ trợ từ xa</h1>
+            </div>
+            <button id="lock" type="button" hidden>Khóa trang quản trị</button>
+        </header>
+        <form id="login" class="surface" autocomplete="off">
+            <label for="admin-key">Khóa quản trị</label>
+            <div class="row">
+                <input id="admin-key" type="password" required maxlength="43" autocomplete="off" spellcheck="false">
+                <button type="submit">Mở trang quản trị</button>
+            </div>
+        </form>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <div id="workspace" hidden>
+            <section class="surface" aria-labelledby="pairing-heading">
+                <h2 id="pairing-heading">Ghép cặp thiết bị</h2>
+                <div class="row">
+                    <button id="new-pairing" type="button">Tạo mã dùng một lần</button>
+                    <output id="pairing" aria-live="polite"></output>
+                </div>
+            </section>
+            <section aria-labelledby="devices-heading">
+                <div class="row title-row">
+                    <h2 id="devices-heading">Thiết bị đã ghép cặp</h2>
+                    <button id="refresh" type="button">Làm mới</button>
+                </div>
+                <div id="devices"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

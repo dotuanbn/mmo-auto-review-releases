@@ -102,8 +102,10 @@ describe('RuntimeHealthService', () => {
 
             const savedRaw = mockStorage.get(SNAPSHOT_PATH)
             expect(savedRaw).toBeDefined()
-            const parsed = JSON.parse(savedRaw!) as RuntimeHealthSnapshot
+            const parsed = JSON.parse(savedRaw!) as RuntimeHealthSnapshot & { mainProcessId: number }
             expect(parsed.current.cleanExit).toBe(false)
+            expect(parsed.mainProcessId).toBe(process.pid)
+            expect(snapshot).not.toHaveProperty('mainProcessId')
 
             service.stop(true)
         })

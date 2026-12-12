@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import type { RemoteSupportStartInput, RemoteSupportState } from '../shared/remote-support-contracts'
 import type {
     AccountCreatePayload,
     AccountImportPayload,
@@ -309,6 +310,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
             statePath: string | null
             error: string | null
         }>,
+    },
+
+    remoteSupport: {
+        getState: () => ipcRenderer.invoke('remoteSupport:getState') as Promise<RemoteSupportState>,
+        start: (input?: RemoteSupportStartInput) => ipcRenderer.invoke('remoteSupport:start', input) as Promise<RemoteSupportState>,
+        stop: () => ipcRenderer.invoke('remoteSupport:stop') as Promise<RemoteSupportState>,
     },
 
     performance: {
@@ -894,6 +901,11 @@ declare global {
                     statePath: string | null
                     error: string | null
                 }>
+            }
+            remoteSupport: {
+                getState: () => Promise<RemoteSupportState>
+                start: (input?: RemoteSupportStartInput) => Promise<RemoteSupportState>
+                stop: () => Promise<RemoteSupportState>
             }
             performance: {
                 getStatus: () => Promise<PerformanceSnapshot>

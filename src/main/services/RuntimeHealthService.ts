@@ -758,10 +758,11 @@ export class RuntimeHealthService {
 
     private flushSnapshot(): void {
         if (!this.currentRecord || !this.snapshotPath) return
-        const snapshot: RuntimeHealthSnapshot = {
+        const snapshot: RuntimeHealthSnapshot & { mainProcessId: number } = {
             version: 1,
             current: this.cloneRecord(this.currentRecord),
             previous: this.previousRecord ? this.cloneRecord(this.previousRecord) : null,
+            mainProcessId: process.pid,
         }
         const content = JSON.stringify(snapshot, null, 2)
         if (Buffer.byteLength(content, 'utf8') > MAX_SNAPSHOT_BYTES) {

@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { runInNewContext } from 'node:vm'
 
 const { patchTemplate, LEGACY, SAFE } = createRequire(resolve('package.json'))('./scripts/patch-nsis-safe-path.cjs') as {
     patchTemplate: (source: string) => string
@@ -14,7 +15,26 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
 
 describe('NSIS per-user shell path backport', () => {
     it('registers the backport for normal Windows packaging', () => {
-        expect(pkg.build.beforePack).toBe('./scripts/patch-nsis-safe-path.cjs')
+        const hook = resolve(pkg.build.beforePack)
+        const patchBackport = vi.fn()
+        const publishHelper = vi.fn(() => ({ status: 0 }))
+        const sandbox = {
+            module: { exports: (_context: { electronPlatformName: string }): void => undefined },
+            __dirname: dirname(hook),
+            require: (name: string) => ({
+                './patch-nsis-safe-path.cjs': patchBackport,
+                'node:child_process': { spawnSync: publishHelper },
+                'node:path': { join },
+            })[name],
+        }
+        runInNewContext(readFileSync(hook, 'utf8'), sandbox)
+        sandbox.module.exports({ electronPlatformName: 'darwin' })
+        expect(patchBackport).not.toHaveBeenCalled()
+        expect(publishHelper).not.toHaveBeenCalled()
+        const windows = { electronPlatformName: 'win32' }
+        sandbox.module.exports(windows)
+        expect(patchBackport).toHaveBeenCalledWith(windows)
+        expect(publishHelper).toHaveBeenCalledWith('dotnet', expect.arrayContaining(['publish', 'win-x64']), expect.any(Object))
     })
 
     it('uses a bounded null-terminated copy and balanced register preservation', () => {

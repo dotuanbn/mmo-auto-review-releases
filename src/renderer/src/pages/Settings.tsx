@@ -47,6 +47,7 @@ import { SETTINGS_KEYS, type SettingsKey } from '../../../shared/ipc-schemas'
 import { CaptchaMetricsPanel } from '../components/captcha'
 import { BackupRestorePanel, ComplianceAuditPanel } from '../components/backup'
 import { FProxyPoolSettings } from '../components/proxy/FProxyPoolSettings'
+import { RemoteSupportPanel } from '../components/settings/RemoteSupportPanel'
 import type { PerformanceSnapshot } from '../../../shared/performance-contracts'
 
 interface AppSettings {
@@ -703,6 +704,8 @@ export function Settings() {
                     </p>
                 )}
             </SectionPanel>
+
+            <RemoteSupportPanel />
 
             {/* 2. TỰ ĐỘNG HÓA / AUTOMATION (real engine settings only) */}
             <SectionPanel icon={Zap} title={t('settings.automation')} tone="blue">
